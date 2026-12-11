@@ -1,0 +1,10 @@
+FROM node:20-alpine
+RUN apk add --no-cache ffmpeg
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build && npm prune --omit=dev
+ENV NODE_ENV=production
+ENV ZALO_TG_TUI=0
+CMD ["node", "render-wrapper.mjs"]
